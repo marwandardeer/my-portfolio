@@ -1,0 +1,161 @@
+/* ============================================================
+   responsive.css — Mobile-First Breakpoints
+   التصميم المتجاوب لكل الشاشات (Tailwind-like breakpoints)
+   ============================================================ */
+
+/* ── Base (Mobile First, < 640px) ─────────────────────────── */
+:root {
+    --section-py: 48px;
+    --section-px: 16px;
+    --nav-height: 64px;
+}
+
+/* Navbar */
+.nav-links { display: none; }
+#hamburger { display: flex; }
+
+/* Hero */
+.hero-container {
+    padding: var(--space-8) var(--space-4);
+    align-items: center;
+    text-align: center;
+}
+.hero-name { font-size: clamp(2rem, 10vw, 3rem); }
+.hero-greeting { align-self: center; }
+.hero-typing-line { justify-content: center; }
+.hero-ctas { flex-direction: column; width: 100%; max-width: 320px; gap: var(--space-4); align-items: center; margin: 0 auto; }
+.hero-ctas .btn { justify-content: center; min-height: 44px; width: 100%; }
+.hero-social { display: flex; justify-content: center; }
+.social-links { justify-content: center; }
+
+/* About */
+.about-grid { grid-template-columns: 1fr; gap: var(--space-8); }
+.about-left { position: static; align-items: center; text-align: center; }
+.about-stats { grid-template-columns: 1fr; gap: var(--space-4); }
+.stat-card { padding: var(--space-4); }
+.stat-card .stat-number { font-size: var(--text-2xl); }
+
+/* Projects */
+.projects-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+.projects-header { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+
+/* Filter bar */
+.filter-bar { flex-direction: column; align-items: stretch; gap: var(--space-4); }
+.search-input-wrapper { max-width: 100%; }
+
+/* Contact */
+.contact-cards { flex-direction: column; align-items: stretch; }
+.contact-card { width: 100%; max-width: 100%; }
+
+/* Footer */
+.footer-inner { grid-template-columns: 1fr; gap: var(--space-8); }
+.footer-bottom { flex-direction: column; text-align: center; }
+.footer-tagline { max-width: 100%; }
+
+/* Form grid */
+.form-grid-2 { grid-template-columns: 1fr; gap: var(--space-4); }
+
+/* Inputs and Buttons for touch accessibility */
+input, textarea, select { width: 100%; min-height: 44px; }
+.btn { min-height: 44px; }
+
+/* Toast */
+.toast-container { left: var(--space-4); right: var(--space-4); bottom: var(--space-4); }
+.toast { max-width: 100%; }
+
+/* Modals — start with mobile sizes, expand with breakpoints */
+.modal-overlay { padding: var(--space-4); }
+.modal { width: 95%; max-width: none; max-height: 90vh; overflow-y: auto; padding: var(--space-5); }
+.modal-header h3 { font-size: var(--text-lg); }
+
+/* Back to top & Floating WhatsApp */
+.back-to-top { bottom: var(--space-4); right: var(--space-4); }
+.floating-whatsapp { bottom: calc(var(--space-4) + 56px); right: var(--space-4); }
+
+/* Admin Dashboard fixes */
+.dashboard-container { flex-direction: column; padding: var(--space-4); }
+.dashboard-sidebar { width: 100%; padding: var(--space-3); }
+.sidebar-header h3 { display: none; }
+.sidebar-nav { flex-direction: row; flex-wrap: wrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.admin-table { min-width: 600px; } /* Ensures table doesn't squish too much */
+
+/* ── Tablet (sm: >= 640px) ───────────────────────────────── */
+@media (min-width: 640px) {
+    :root {
+        --section-py: 64px;
+        --section-px: 24px;
+    }
+    .about-stats { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-ctas { flex-direction: row; max-width: none; }
+    .hero-ctas .btn { width: auto; }
+    .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .modal-container { width: 85%; max-width: 500px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+
+    /* Dashboard: sidebar goes to column on tablet+ */
+    .dashboard-container { flex-direction: row; gap: var(--space-8); padding: var(--space-6); }
+    .dashboard-sidebar {
+        width: 220px;
+        flex-shrink: 0;
+        position: sticky;
+        top: calc(var(--nav-height) + var(--space-6));
+        height: fit-content;
+    }
+    .sidebar-nav { flex-direction: column; flex-wrap: nowrap; overflow-x: visible; }
+    .sidebar-header h3 { display: block; }
+}
+
+/* ── Laptop (md: >= 768px) ───────────────────────────────── */
+@media (min-width: 768px) {
+    :root {
+        --section-py: 80px;
+        --section-px: 32px;
+    }
+    .nav-links { display: flex; }
+    #hamburger { display: none; }
+    .hero-container { align-items: flex-start; text-align: left; }
+    .hero-name { font-size: clamp(3rem, 5vw, 4rem); }
+    .hero-ctas { flex-direction: row; max-width: none; align-items: flex-start; }
+    .hero-ctas .btn { width: auto; }
+    .hero-social { justify-content: flex-start; }
+    .social-links { justify-content: flex-start; }
+    .about-grid { grid-template-columns: 1.2fr 1fr; }
+    .about-left { position: sticky; top: 120px; align-items: flex-start; text-align: left; }
+    .contact-cards { flex-direction: row; flex-wrap: wrap; }
+    .contact-card { width: auto; flex: 1; min-width: 200px; }
+    .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: var(--space-12); text-align: left; }
+    .footer-bottom { flex-direction: row; }
+    .modal { max-width: 600px; padding: var(--space-7); }
+    .modal-overlay { padding: var(--space-6); }
+    .projects-header { flex-direction: row; align-items: center; justify-content: space-between; }
+    .filter-bar { flex-direction: row; align-items: center; }
+    .sidebar-header h3 { display: block; }
+    .filter-pills { flex-wrap: wrap; }
+}
+
+/* ── Desktop (lg: >= 1024px) ─────────────────────────────── */
+@media (min-width: 1024px) {
+    .projects-grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .about-stats { grid-template-columns: repeat(3, 1fr); }
+    .modal { max-width: 720px; padding: var(--space-8); }
+    .dashboard-container { padding: var(--space-8) var(--space-6); gap: var(--space-8); }
+    .dashboard-sidebar { width: 260px; }
+}
+
+/* ── Large Desktop (xl: >= 1280px) ───────────────────────── */
+@media (min-width: 1280px) {
+    .container { max-width: 1200px; }
+}
+
+/* ── Accessibility: Reduce Motion ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    html { scroll-behavior: auto; }
+}

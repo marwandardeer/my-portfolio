@@ -1,0 +1,190 @@
+/* ============================================================
+   base.css — Reset, Body, Global Typography
+   الـ reset والـ styles الأساسية
+   ============================================================ */
+
+/* ── Modern CSS Reset ────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: var(--leading-normal);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+
+    /* Subtle background texture */
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%,
+            rgba(129, 140, 248, 0.12) 0%,
+            transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%,
+            rgba(192, 132, 252, 0.06) 0%,
+            transparent 50%);
+    background-attachment: fixed;
+}
+
+[data-theme="light"] body {
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%,
+            rgba(79, 70, 229, 0.06) 0%,
+            transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%,
+            rgba(124, 58, 237, 0.04) 0%,
+            transparent 50%);
+}
+
+/* ── Typography ──────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: var(--leading-tight);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, var(--text-7xl)); font-weight: 800; }
+h2 { font-size: clamp(1.75rem, 4vw, var(--text-4xl)); font-weight: 700; }
+h3 { font-size: clamp(1.25rem, 2.5vw, var(--text-2xl)); font-weight: 600; }
+h4 { font-size: var(--text-xl); font-weight: 600; }
+h5 { font-size: var(--text-lg); font-weight: 600; }
+
+p {
+    color: var(--text-secondary);
+    line-height: var(--leading-loose);
+    font-size: var(--text-base);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+a:hover { color: var(--accent-2); }
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul, ol { list-style: none; }
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    background: none;
+}
+
+input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* ── Selection ───────────────────────────────────────────── */
+::selection {
+    background-color: var(--accent-dark);
+    color: white;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb {
+    background: var(--border-accent);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Utility Classes ─────────────────────────────────────── */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--container-padding);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+}
+
+/* Text gradient utility */
+.gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Glass card base */
+.glass {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+}
+
+/* Section title with underline accent */
+.section-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: var(--space-3);
+    display: block;
+}
+
+.section-title {
+    font-size: clamp(1.75rem, 4vw, var(--text-4xl));
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 48px;
+    height: 4px;
+    background: var(--accent-gradient);
+    border-radius: 2px;
+}
+
+.section-desc {
+    color: var(--text-secondary);
+    font-size: var(--text-lg);
+    max-width: 600px;
+    margin-bottom: var(--space-12);
+    line-height: var(--leading-loose);
+}
+
+/* Divider */
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: var(--space-8) 0;
+}

@@ -1,0 +1,183 @@
+/* ============================================================
+   variables.css — Design Tokens & CSS Custom Properties
+   الألوان والخطوط والمسافات لكل الـ theme
+   ============================================================ */
+
+/* ── Default: Dark Theme ─────────────────────────────────── */
+:root {
+    /* Background layers */
+    --bg-primary:   #060613;
+    --bg-secondary: #0d0d22;
+    --bg-surface:   #12122a;
+    --bg-card:      rgba(255, 255, 255, 0.04);
+    --bg-card-hover:rgba(255, 255, 255, 0.07);
+    --bg-overlay:   rgba(6, 6, 19, 0.85);
+
+    /* Accent colors — Blue → Green gradient */
+    --accent:         #3B82F6;
+    --accent-dark:    #2563EB;
+    --accent-2:       #25D366;
+    --accent-2-dark:  #128C7E;
+    --accent-gradient: linear-gradient(135deg, #3B82F6 0%, #25D366 100%);
+    --accent-gradient-hover: linear-gradient(135deg, #2563EB 0%, #128C7E 100%);
+    --accent-glow:    rgba(59, 130, 246, 0.25);
+    --accent-glow-lg: rgba(59, 130, 246, 0.15);
+
+    /* Text */
+    --text-primary:   #f9fafb;
+    --text-secondary: #9ca3af;
+    --text-muted:     #6b7280;
+    --text-accent:    #3b82f6;
+
+    /* Borders */
+    --border:         rgba(255, 255, 255, 0.07);
+    --border-accent:  rgba(129, 140, 248, 0.4);
+    --border-radius:  14px;
+    --border-radius-sm: 8px;
+    --border-radius-lg: 20px;
+    --border-radius-pill: 100px;
+
+    /* Shadows */
+    --shadow-sm:   0 1px 3px rgba(0, 0, 0, 0.5);
+    --shadow-md:   0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg:   0 8px 40px rgba(0, 0, 0, 0.55);
+    --shadow-glow: 0 0 28px rgba(129, 140, 248, 0.3);
+    --shadow-glow-lg: 0 0 60px rgba(129, 140, 248, 0.15);
+
+    /* Status colors */
+    --success:      #10B981;
+    --success-bg:   rgba(16, 185, 129, 0.12);
+    --error:        #EF4444;
+    --error-bg:     rgba(239, 68, 68, 0.12);
+    --warning:      #F59E0B;
+    --warning-bg:   rgba(245, 158, 11, 0.12);
+    --info:         #3B82F6;
+    --info-bg:      rgba(59, 130, 246, 0.12);
+    --danger:       #EF4444;
+    --danger-bg:    rgba(239, 68, 68, 0.1);
+
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', 'Lato', system-ui, sans-serif;
+    --font-mono:    'Fira Code', monospace;
+
+    /* Font sizes (fluid) */
+    --text-xs:   0.75rem;
+    --text-sm:   0.875rem;
+    --text-base: 1rem;
+    --text-lg:   1.125rem;
+    --text-xl:   1.25rem;
+    --text-2xl:  1.5rem;
+    --text-3xl:  1.875rem;
+    --text-4xl:  2.25rem;
+    --text-5xl:  3rem;
+    --text-6xl:  3.75rem;
+    --text-7xl:  4.5rem;
+
+    /* Line heights */
+    --leading-tight: 1.2;
+    --leading-snug:  1.4;
+    --leading-normal: 1.6;
+    --leading-loose: 1.8;
+
+    /* Spacing scale */
+    --space-1:  0.25rem;
+    --space-2:  0.5rem;
+    --space-3:  0.75rem;
+    --space-4:  1rem;
+    --space-5:  1.25rem;
+    --space-6:  1.5rem;
+    --space-8:  2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+    --space-32: 8rem;
+
+    /* Transitions */
+    --transition-fast:   all 0.15s ease;
+    --transition:        all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow:   all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* Layout */
+    --nav-height:    72px;
+    --max-width:     1140px;
+    --section-py:    100px;
+    --section-px:    24px;
+    --container-padding: 0 24px;
+
+    /* Z-index scale */
+    --z-base:    1;
+    --z-dropdown: 100;
+    --z-sticky:  200;
+    --z-overlay: 300;
+    --z-modal:   400;
+    --z-toast:   500;
+
+    /* Semantic component tokens — dark defaults */
+    --bg-hero-end:        #0B162C;
+    --bg-footer:          #060611;
+    --bg-table-head:      rgba(0, 0, 0, 0.2);
+    --bg-table-row-hover: rgba(255, 255, 255, 0.02);
+    --bg-modal-overlay:   rgba(2, 2, 10, 0.88);
+    --bg-toast:           rgba(6, 6, 19, 0.92);
+    --bg-tech-overlay:    rgba(6, 6, 19, 0.7);
+    /* CTA "About" button */
+    --bg-cta-about:       #374151;
+    --bg-cta-about-hover: #1F2937;
+    --text-cta-about:     #ffffff;
+}
+
+/* ── Light Theme Overrides ───────────────────────────────── */
+[data-theme="light"] {
+    --bg-primary:   #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --bg-surface:   #ffffff;
+    --bg-card:      rgba(255, 255, 255, 0.9);
+    --bg-card-hover:rgba(255, 255, 255, 1);
+    --bg-overlay:   rgba(248, 250, 252, 0.9);
+
+    --accent:         #4f46e5;
+    --accent-dark:    #4338ca;
+    --accent-2:       #7c3aed;
+    --accent-2-dark:  #6d28d9;
+    --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --accent-gradient-hover: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+    --accent-glow:    rgba(79, 70, 229, 0.15);
+    --accent-glow-lg: rgba(79, 70, 229, 0.08);
+
+    --text-primary:   #0f172a;
+    --text-secondary: #475569;
+    --text-muted:     #94a3b8;
+    --text-accent:    #4f46e5;
+
+    --border:         rgba(0, 0, 0, 0.07);
+    --border-accent:  rgba(79, 70, 229, 0.4);
+
+    --shadow-sm:   0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md:   0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg:   0 8px 40px rgba(0, 0, 0, 0.12);
+    --shadow-glow: 0 0 28px rgba(79, 70, 229, 0.15);
+    --shadow-glow-lg: 0 0 60px rgba(79, 70, 229, 0.08);
+
+    --success-bg:   rgba(74, 222, 128, 0.1);
+    --error-bg:     rgba(248, 113, 113, 0.1);
+    --warning-bg:   rgba(251, 191, 36, 0.1);
+    --info-bg:      rgba(96, 165, 250, 0.1);
+    --danger-bg:    rgba(248, 113, 113, 0.08);
+
+    /* Semantic component tokens — light overrides */
+    --bg-hero-end:        #dde8f8;
+    --bg-footer:          #e8edf5;
+    --bg-table-head:      rgba(0, 0, 0, 0.04);
+    --bg-table-row-hover: rgba(0, 0, 0, 0.02);
+    --bg-modal-overlay:   rgba(15, 23, 42, 0.55);
+    --bg-toast:           rgba(255, 255, 255, 0.97);
+    --bg-tech-overlay:    rgba(255, 255, 255, 0.8);
+    /* CTA "About" button — visible on light bg */
+    --bg-cta-about:       #334155;
+    --bg-cta-about-hover: #1e293b;
+    --text-cta-about:     #ffffff;
+}
